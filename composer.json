@@ -1,0 +1,16 @@
+{
+    "name": "laravel/cloud-terminal",
+    "description": "Laravel Cloud Terminal Simulator",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "clue/stdio-react": "^2.6",
+        "react/http": "^1.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "CloudTerminal\\": "src/"
+        }
+    },
+    "bin": ["bin/cloud-terminal"]
+}

@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use CloudTerminal\CloudApiClient;
+use CloudTerminal\Session;
+use CloudTerminal\TerminalApp;
+use React\Http\Browser;
+
+$apiKey = getenv('LARAVEL_CLOUD_API_KEY');
+$envId = getenv('LARAVEL_CLOUD_ENVIRONMENT_ID');
+
+if (empty($apiKey)) {
+    fwrite(STDERR, "Error: LARAVEL_CLOUD_API_KEY environment variable is required.\n");
+    exit(1);
+}
+
+if (empty($envId)) {
+    fwrite(STDERR, "Error: LARAVEL_CLOUD_ENVIRONMENT_ID environment variable is required.\n");
+    exit(1);
+}
+
+$browser = new Browser();
+$apiClient = new CloudApiClient($browser, $apiKey, $envId);
+$session = new Session();
+$app = new TerminalApp($apiClient, $session);
+
+$app->run();
